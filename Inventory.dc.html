@@ -96,7 +96,7 @@ a{color:#C4502E;text-decoration:none}a:hover{color:#9E3D20}
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px">
       <sc-for list="{{ cars }}" as="car" hint-placeholder-count="6">
         <div style="background:#FDF8ED;border:1px solid rgba(42,26,18,.14);border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(42,26,18,.06)">
-          <a href="/vehicle" style="position:relative;height:180px;background:repeating-linear-gradient(45deg,#EFE4CE,#EFE4CE 12px,#E7D9BD 12px,#E7D9BD 24px);display:flex;align-items:center;justify-content:center">
+          <a href="{{ car.href }}" style="display:block;position:relative;aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#EFE4CE,#EFE4CE 12px,#E7D9BD 12px,#E7D9BD 24px);display:flex;align-items:center;justify-content:center">
             <sc-if value="{{ car.hasPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ car.photo }}" alt="{{ car.name }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
             <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8A7358;letter-spacing:.08em">{{ car.photoLabel }}</span>
             <sc-if value="{{ car.isNew }}" hint-placeholder-val="{{ false }}">
@@ -107,7 +107,7 @@ a{color:#C4502E;text-decoration:none}a:hover{color:#9E3D20}
             </sc-if>
           </a>
           <div style="padding:18px 20px 20px">
-            <a href="/vehicle" style="font-family:Rokkitt,Georgia,serif;font-weight:700;font-size:21px;color:#2A1A12" data-hover="color:#C4502E">{{ car.name }}</a>
+            <a href="{{ car.href }}" style="font-family:Rokkitt,Georgia,serif;font-weight:700;font-size:21px;color:#2A1A12" data-hover="color:#C4502E">{{ car.name }}</a>
             <div style="font-size:12.5px;color:rgba(42,26,18,.6);margin-top:3px">{{ car.meta }}</div>
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px">
               <span style="font-family:Rokkitt,Georgia,serif;font-weight:800;font-size:26px;color:#2A1A12">{{ car.priceTxt }}</span>
@@ -115,11 +115,11 @@ a{color:#C4502E;text-decoration:none}a:hover{color:#9E3D20}
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px dashed rgba(42,26,18,.2);margin-top:14px;padding-top:12px">
               <span style="display:flex;align-items:center;gap:7px"><img src="assets/icon.png" alt="" style="width:17px;height:17px"><span style="font-size:10px;font-weight:700;letter-spacing:.12em;color:#2A1A12">REVAMP VETTED · 132-PT</span></span>
-              <a href="/vehicle#report" style="font-size:12px;font-weight:600;color:#C4502E">Report ↓</a>
+              <a href="{{ car.hrefReport }}" style="font-size:12px;font-weight:600;color:#C4502E">Report ↓</a>
             </div>
             <div style="display:flex;gap:10px;margin-top:14px">
-              <a href="/vehicle" style="flex:1;text-align:center;border:1.5px solid rgba(42,26,18,.25);color:#2A1A12;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:11px 0;border-radius:8px" data-hover="border-color:#C4502E;color:#C4502E">Details</a>
-              <a href="/vehicle#book" style="flex:1;text-align:center;background:#2A1A12;color:#F6EDDC;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:11px 0;border-radius:8px" data-hover="background:#E9A13B;color:#2A1A12">Test drive</a>
+              <a href="{{ car.href }}" style="flex:1;text-align:center;border:1.5px solid rgba(42,26,18,.25);color:#2A1A12;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:11px 0;border-radius:8px" data-hover="border-color:#C4502E;color:#C4502E">Details</a>
+              <a href="{{ car.hrefBook }}" style="flex:1;text-align:center;background:#2A1A12;color:#F6EDDC;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:11px 0;border-radius:8px" data-hover="background:#E9A13B;color:#2A1A12">Test drive</a>
             </div>
           </div>
         </div>
@@ -154,7 +154,7 @@ a{color:#C4502E;text-decoration:none}a:hover{color:#9E3D20}
         <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px">
           <a href="/inventory" style="color:rgba(246,237,220,.75)" data-hover="color:#E9A13B">All inventory</a>
           <a href="/inventory" style="color:rgba(246,237,220,.75)" data-hover="color:#E9A13B">Just Revamped</a>
-          <a href="/vehicle#book" style="color:rgba(246,237,220,.75)" data-hover="color:#E9A13B">Book a test drive</a>
+          <a href="{{ car.hrefBook }}" style="color:rgba(246,237,220,.75)" data-hover="color:#E9A13B">Book a test drive</a>
           <a href="/faq" style="color:rgba(246,237,220,.75)" data-hover="color:#E9A13B">Financing FAQ</a>
         </div>
       </div>
@@ -310,6 +310,9 @@ class Component extends DCLogic {
       meta: (c.miles ? c.miles.toLocaleString('en-US') + ' mi · ' : 'Mileage on request · ') + (c.trans || 'Automatic') + ' · Clean title',
       photoLabel: (c.photos ? c.photos + ' PHOTOS · ' : '') + 'UNIT #' + c.unit,
       photo: c.photo || '',
+      href: '/vehicle?car=' + c.unit,
+      hrefBook: '/vehicle?car=' + c.unit + '#book',
+      hrefReport: '/vehicle?car=' + c.unit + '#report',
       hasPhoto: !!c.photo
     }));
 

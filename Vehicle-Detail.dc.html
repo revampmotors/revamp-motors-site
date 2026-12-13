@@ -51,7 +51,7 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
     </div>
     <div style="display:flex;gap:16px;align-items:center">
       <span onClick="{{ openOffer }}" style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#C4502E;cursor:pointer" data-hover="color:#9E3D20">Get an offer</span>
-      <a href="/vehicle#book" style="background:#2A1A12;color:#F6EDDC;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:12px 20px;border-radius:8px" data-hover="background:#E9A13B;color:#2A1A12">Book a test drive</a>
+      <a href="#book" style="background:#2A1A12;color:#F6EDDC;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:12px 20px;border-radius:8px" data-hover="background:#E9A13B;color:#2A1A12">Book a test drive</a>
     </div>
   </div>
 
@@ -59,7 +59,7 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
   <div style="padding:20px 40px 0;font-size:12.5px;color:rgba(42,26,18,.55)">
     <a href="/inventory" style="color:rgba(42,26,18,.55)" data-hover="color:#C4502E">← Back to inventory</a>
     <span style="margin:0 8px">/</span>
-    <span>Unit #A-121</span>
+    <span>Unit #{{ unit }}</span>
   </div>
 
   <!-- title + gallery + rail -->
@@ -70,45 +70,39 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
       <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px">
         <div>
           <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
-            <span style="background:#E9A13B;border:1.5px solid #B87F27;box-shadow:inset 0 0 0 2px rgba(246,237,220,.5);color:#2A1A12;font-size:10px;font-weight:700;letter-spacing:.12em;padding:5px 10px;border-radius:5px">JUST REVAMPED</span>
+            <sc-if value="{{ isNew }}" hint-placeholder-val="{{ true }}"><span style="background:#E9A13B;border:1.5px solid #B87F27;box-shadow:inset 0 0 0 2px rgba(246,237,220,.5);color:#2A1A12;font-size:10px;font-weight:700;letter-spacing:.12em;padding:5px 10px;border-radius:5px">JUST REVAMPED</span></sc-if>
             <span style="border:1px solid rgba(42,26,18,.25);color:rgba(42,26,18,.7);font-size:10px;font-weight:700;letter-spacing:.12em;padding:5px 10px;border-radius:5px">CLEAN TITLE (FL)</span>
           </div>
-          <div style="font-family:Rokkitt,Georgia,serif;font-weight:900;font-size:42px;line-height:1.05;color:#2A1A12">2020 Kia Forte LXS</div>
-          <div style="font-size:14px;color:rgba(42,26,18,.65);margin-top:6px">41,880 mi · 2.0L I4 · CVT Automatic · FWD · 30/40 MPG</div>
+          <div style="font-family:Rokkitt,Georgia,serif;font-weight:900;font-size:42px;line-height:1.05;color:#2A1A12">{{ carName }}</div>
+          <div style="font-size:14px;color:rgba(42,26,18,.65);margin-top:6px">{{ metaLine }}</div>
         </div>
       </div>
-      <div style="border:1px solid rgba(42,26,18,.18);border-radius:14px;overflow:hidden;height:430px;box-shadow:0 10px 28px rgba(42,26,18,.1)">
-        <image-slot id="vdp-forte-main" shape="rect" placeholder="Hero shot — same wall, same light, every car"></image-slot>
+      <div style="border:1px solid rgba(42,26,18,.18);border-radius:14px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 10px 28px rgba(42,26,18,.1);background:#EFE3CB">
+        <sc-if value="{{ hasCar }}" hint-placeholder-val="{{ false }}"><img src="{{ heroUrl }}" alt="{{ carName }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:10px;margin-top:10px">
-        <div style="height:74px;border-radius:8px;border:1px solid rgba(42,26,18,.15);background:repeating-linear-gradient(45deg,#EFE4CE,#EFE4CE 10px,#E7D9BD 10px,#E7D9BD 20px);display:flex;align-items:center;justify-content:center"><span style="font-family:ui-monospace,Menlo,monospace;font-size:9px;color:#8A7358;letter-spacing:.06em">FRONT ¾</span></div>
-        <div style="height:74px;border-radius:8px;border:1px solid rgba(42,26,18,.15);background:repeating-linear-gradient(45deg,#EFE4CE,#EFE4CE 10px,#E7D9BD 10px,#E7D9BD 20px);display:flex;align-items:center;justify-content:center"><span style="font-family:ui-monospace,Menlo,monospace;font-size:9px;color:#8A7358;letter-spacing:.06em">INTERIOR</span></div>
-        <div style="height:74px;border-radius:8px;border:1px solid rgba(42,26,18,.15);background:repeating-linear-gradient(45deg,#EFE4CE,#EFE4CE 10px,#E7D9BD 10px,#E7D9BD 20px);display:flex;align-items:center;justify-content:center"><span style="font-family:ui-monospace,Menlo,monospace;font-size:9px;color:#8A7358;letter-spacing:.06em">ENGINE BAY</span></div>
-        <div style="height:74px;border-radius:8px;border:1px solid rgba(42,26,18,.15);background:repeating-linear-gradient(45deg,#EFE4CE,#EFE4CE 10px,#E7D9BD 10px,#E7D9BD 20px);display:flex;align-items:center;justify-content:center"><span style="font-family:ui-monospace,Menlo,monospace;font-size:9px;color:#8A7358;letter-spacing:.06em">UNDERCARRIAGE</span></div>
-        <div style="height:74px;border-radius:8px;border:1px solid rgba(42,26,18,.25);background:#EFE3CB;display:flex;align-items:center;justify-content:center"><span style="font-size:11px;font-weight:700;color:#2A1A12">+31 more</span></div>
+      <div style="font-size:11.5px;color:rgba(42,26,18,.55);margin-top:8px;letter-spacing:.04em">{{ photoCount }} PHOTOS · TAP ANY TO VIEW</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:8px">
+        <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="5">
+          <img src="{{ t.url }}" alt="{{ t.alt }}" loading="lazy" onClick="{{ t.pick }}" style="{{ t.style }}">
+        </sc-for>
       </div>
 
       <!-- specs -->
       <div style="margin-top:32px">
         <div style="font-family:Rokkitt,Georgia,serif;font-weight:800;font-size:24px;color:#2A1A12;margin-bottom:14px">Specs</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 32px;background:#FDF8ED;border:1px solid rgba(42,26,18,.14);border-radius:12px;padding:10px 22px">
-          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dotted rgba(42,26,18,.22);font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">VIN</span><span style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px">3KPF24AD5LE······</span></div>
-          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dotted rgba(42,26,18,.22);font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Body</span><span>Sedan · 4-door</span></div>
-          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dotted rgba(42,26,18,.22);font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Engine</span><span>2.0L I4 (147 hp)</span></div>
-          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dotted rgba(42,26,18,.22);font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Transmission</span><span>CVT Automatic</span></div>
-          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dotted rgba(42,26,18,.22);font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Drivetrain</span><span>FWD</span></div>
-          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dotted rgba(42,26,18,.22);font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Exterior</span><span>Snow White Pearl</span></div>
-          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dotted rgba(42,26,18,.22);font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Interior</span><span>Black cloth</span></div>
-          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dotted rgba(42,26,18,.22);font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Fuel economy</span><span>30 city / 40 hwy</span></div>
-          <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Keys</span><span>2 fobs</span></div>
-          <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Owners</span><span>1 previous</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dotted rgba(42,26,18,.22);font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Stock #</span><span style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px">{{ unit }}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dotted rgba(42,26,18,.22);font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Body</span><span>{{ bodySpec }}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dotted rgba(42,26,18,.22);font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Transmission</span><span>{{ transSpec }}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Warranty</span><span>30-day / 1,000-mi included</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:13.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.6)">Mileage</span><span>{{ milesSpec }}</span></div>
         </div>
       </div>
 
       <!-- inspection report -->
       <div id="report" style="margin-top:32px;background:#2A1A12;border-radius:14px;padding:26px 28px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-          <span style="display:flex;align-items:center;gap:10px"><img src="assets/icon.png" alt="" style="width:26px;height:26px"><span style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#F6EDDC">REVAMP VETTED™ REPORT · #RV-0147</span></span>
+          <span style="display:flex;align-items:center;gap:10px"><img src="assets/icon.png" alt="" style="width:26px;height:26px"><span style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#F6EDDC">REVAMP VETTED™ REPORT · UNIT #{{ unit }}</span></span>
           <span style="border:2px solid #E9A13B;color:#E9A13B;font-size:10.5px;font-weight:700;letter-spacing:.14em;padding:6px 12px;border-radius:6px;transform:rotate(-3deg)">PASSED 132/132</span>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 32px">
@@ -123,14 +117,14 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
         </div>
         <div style="background:rgba(246,237,220,.08);border:1px solid rgba(246,237,220,.15);border-radius:10px;padding:14px 16px;margin-top:16px">
           <div style="font-size:10px;font-weight:700;letter-spacing:.14em;color:#E9A13B;margin-bottom:6px">RECON — WHAT WE FIXED ON THIS CAR</div>
-          <div style="font-size:13px;line-height:1.6;color:rgba(246,237,220,.78)">New front brake pads &amp; rotors · 4-wheel alignment · Fresh oil + filters · New wiper blades · Full interior &amp; engine-bay detail</div>
+          <div style="font-size:13px;line-height:1.6;color:rgba(246,237,220,.78)">Everything the inspection flags gets fixed with new parts, plus baseline service — fresh oil &amp; filters, wipers, full detail. This car's itemized recon list is on file; ask and we'll walk you through it.</div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
           <span style="display:flex;gap:18px">
             
             <a href="/our-process" style="font-size:12.5px;font-weight:600;color:#E9A13B">How the inspection works →</a>
           </span>
-          <span style="font-size:11.5px;color:rgba(246,237,220,.5)">Inspected 06/28/26 · R. Delgado</span>
+          <span style="font-size:11.5px;color:rgba(246,237,220,.5)">Signed sheet on file — see it at the lot</span>
         </div>
       </div>
 
@@ -138,9 +132,9 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
       <div id="history" style="margin-top:20px;background:#FDF8ED;border:1px solid rgba(42,26,18,.14);border-radius:14px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:24px">
         <div>
           <div style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#2A1A12;margin-bottom:6px">VEHICLE HISTORY — FREE ON EVERY CAR</div>
-          <div style="font-size:13.5px;line-height:1.6;color:rgba(42,26,18,.75)">1 previous owner · No accidents reported · No flood, salvage, or rebuilt records · Regular service history (FL)</div>
+          <div style="font-size:13.5px;line-height:1.6;color:rgba(42,26,18,.75)">Free history report on every car — no flood, salvage, or rebuilt titles make it onto our lot. Ask for this car's full report by VIN, or request it on WhatsApp.</div>
         </div>
-        <a href="/vehicle#history" style="flex:none;border:1.5px solid rgba(42,26,18,.3);color:#2A1A12;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:12px 20px;border-radius:8px" data-hover="border-color:#C4502E;color:#C4502E">View full report</a>
+        <a href="{{ waHref }}" style="flex:none;border:1.5px solid rgba(42,26,18,.3);color:#2A1A12;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:12px 20px;border-radius:8px" data-hover="border-color:#C4502E;color:#C4502E">Request full report</a>
       </div>
     </div>
 
@@ -148,28 +142,24 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
     <div style="position:sticky;top:20px">
       <div style="background:#FDF8ED;border:1px solid rgba(42,26,18,.16);border-radius:14px;padding:24px 26px;box-shadow:0 8px 24px rgba(42,26,18,.08)">
         <div style="display:flex;justify-content:space-between;align-items:baseline">
-          <span style="font-family:Rokkitt,Georgia,serif;font-weight:900;font-size:38px;color:#2A1A12">$14,750</span>
+          <span style="font-family:Rokkitt,Georgia,serif;font-weight:900;font-size:38px;color:#2A1A12">{{ priceTxt }}</span>
           
-        </div>
-        <div style="display:flex;gap:8px;margin-top:10px;font-size:11.5px;color:#2A1A12">
-          <span style="border:1px solid rgba(42,26,18,.2);border-radius:99px;padding:4px 10px">Market range $14.2–15.8k</span>
-          <span style="border:1px solid rgba(42,26,18,.2);border-radius:99px;padding:4px 10px">Priced at 95%</span>
         </div>
         <!-- OTD -->
         <div style="border-top:2px solid #2A1A12;margin-top:16px;padding-top:12px">
           <div style="font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#2A1A12;margin-bottom:4px">OUT-THE-DOOR — NO SURPRISES</div>
-          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted rgba(42,26,18,.25);font-size:13px;color:#2A1A12"><span>Vehicle price</span><span style="font-family:ui-monospace,Menlo,monospace">$14,750.00</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted rgba(42,26,18,.25);font-size:13px;color:#2A1A12"><span>Vehicle price</span><span style="font-family:ui-monospace,Menlo,monospace">{{ otdPrice }}</span></div>
           <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted rgba(42,26,18,.25);font-size:13px;color:#2A1A12"><span>Dealer fee — flat</span><span style="font-family:ui-monospace,Menlo,monospace">$499.00</span></div>
-          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted rgba(42,26,18,.25);font-size:13px;color:#2A1A12"><span>FL tax + county surtax</span><span style="font-family:ui-monospace,Menlo,monospace">$964.94</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted rgba(42,26,18,.25);font-size:13px;color:#2A1A12"><span>FL tax + surtax (est. 7%)</span><span style="font-family:ui-monospace,Menlo,monospace">{{ otdTax }}</span></div>
           <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px;color:#2A1A12"><span>Tag, title &amp; reg (est.)</span><span style="font-family:ui-monospace,Menlo,monospace">$225.00</span></div>
           <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:3px double #2A1A12;padding-top:10px">
             <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#2A1A12">YOU PAY</span>
-            <span style="font-family:Rokkitt,Georgia,serif;font-weight:900;font-size:24px;color:#C4502E">$16,438.94</span>
+            <span style="font-family:Rokkitt,Georgia,serif;font-weight:900;font-size:24px;color:#C4502E">{{ otdTotal }}</span>
           </div>
         </div>
         <!-- CTAs -->
-        <a href="/vehicle#book" style="display:block;background:#2A1A12;color:#F6EDDC;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:15px 0;border-radius:8px;margin-top:16px" data-hover="background:#E9A13B;color:#2A1A12">Book a test drive</a>
-        <a href="https://wa.me/17868812283" style="display:block;border:1.5px solid rgba(42,26,18,.3);color:#2A1A12;text-align:center;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:13px 0;border-radius:8px;margin-top:10px" data-hover="border-color:#C4502E;color:#C4502E">✆ WhatsApp about this car</a>
+        <a href="#book" style="display:block;background:#2A1A12;color:#F6EDDC;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:15px 0;border-radius:8px;margin-top:16px" data-hover="background:#E9A13B;color:#2A1A12">Book a test drive</a>
+        <a href="{{ waHref }}" style="display:block;border:1.5px solid rgba(42,26,18,.3);color:#2A1A12;text-align:center;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:13px 0;border-radius:8px;margin-top:10px" data-hover="border-color:#C4502E;color:#C4502E">✆ WhatsApp about this car</a>
         <div style="display:flex;gap:10px;align-items:center;background:#F3E9D3;border:1px solid rgba(42,26,18,.1);border-radius:10px;padding:12px 14px;margin-top:14px">
           <img src="assets/icon.png" alt="" style="width:22px;height:22px">
           <span style="font-size:12px;line-height:1.5;color:rgba(42,26,18,.8)"><strong>Free 30-day / 1,000-mi warranty</strong> included. Extended coverage up to 3 yrs available — <a href="/faq" style="font-weight:600">see FAQ</a>.</span>
@@ -188,7 +178,7 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
     <div style="display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center">
       <div>
         <div style="font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#E9A13B;margin-bottom:12px">30 minutes · zero pressure</div>
-        <div style="font-family:Rokkitt,Georgia,serif;font-weight:800;font-size:38px;line-height:1.1;color:#F6EDDC">Book a test drive in this Forte</div>
+        <div style="font-family:Rokkitt,Georgia,serif;font-weight:800;font-size:38px;line-height:1.1;color:#F6EDDC">Book a test drive in this {{ shortName }}</div>
         <p style="font-size:15px;line-height:1.65;color:rgba(246,237,220,.72);margin:14px 0 0;max-width:400px">Appointment-first: the car is pulled up, cooled down, and ready when you arrive. Bring your license; we'll have the worksheet printed.</p>
       </div>
       <sc-if value="{{ bookSent }}" hint-placeholder-val="{{ false }}">
@@ -229,29 +219,15 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
       <div style="font-family:Rokkitt,Georgia,serif;font-weight:800;font-size:30px;color:#2A1A12">Similar cars on the lot</div>
       <a href="/inventory" style="font-size:13.5px;font-weight:600;color:#C4502E">View all →</a>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px"><sc-for list="{{ similar }}" as="s" hint-placeholder-count="3">
       <div style="background:#FDF8ED;border:1px solid rgba(42,26,18,.14);border-radius:14px;overflow:hidden">
-        <a href="/inventory" style="display:flex;height:150px;background:repeating-linear-gradient(45deg,#EFE4CE,#EFE4CE 12px,#E7D9BD 12px,#E7D9BD 24px);align-items:center;justify-content:center"><span style="font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#8A7358;letter-spacing:.08em">34 PHOTOS</span></a>
-        <div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center">
-          <span><a href="/inventory" style="display:block;font-family:Rokkitt,Georgia,serif;font-weight:700;font-size:18px;color:#2A1A12" data-hover="color:#C4502E">2019 Toyota Corolla SE</a><span style="display:block;font-size:12px;color:rgba(42,26,18,.6);margin-top:2px">62,410 mi · <span style="color:#C4502E;font-weight:600">Vetted ✓</span></span></span>
-          <span style="font-family:Rokkitt,Georgia,serif;font-weight:800;font-size:20px;color:#2A1A12">$15,990</span>
+        <a href="{{ s.href }}" style="display:block;aspect-ratio:4/3;overflow:hidden;background:#EFE3CB"><img src="{{ s.photo }}" alt="{{ s.name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></a>
+        <div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <span><a href="{{ s.href }}" style="display:block;font-family:Rokkitt,Georgia,serif;font-weight:700;font-size:18px;color:#2A1A12" data-hover="color:#C4502E">{{ s.name }}</a><span style="display:block;font-size:12px;color:rgba(42,26,18,.6);margin-top:2px">{{ s.miles }} · <span style="color:#C4502E;font-weight:600">Vetted ✓</span></span></span>
+          <span style="font-family:Rokkitt,Georgia,serif;font-weight:800;font-size:20px;color:#2A1A12;white-space:nowrap">{{ s.price }}</span>
         </div>
       </div>
-      <div style="background:#FDF8ED;border:1px solid rgba(42,26,18,.14);border-radius:14px;overflow:hidden">
-        <a href="/inventory" style="display:flex;height:150px;background:repeating-linear-gradient(45deg,#EFE4CE,#EFE4CE 12px,#E7D9BD 12px,#E7D9BD 24px);align-items:center;justify-content:center"><span style="font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#8A7358;letter-spacing:.08em">28 PHOTOS</span></a>
-        <div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center">
-          <span><a href="/inventory" style="display:block;font-family:Rokkitt,Georgia,serif;font-weight:700;font-size:18px;color:#2A1A12" data-hover="color:#C4502E">2020 Nissan Sentra SV</a><span style="display:block;font-size:12px;color:rgba(42,26,18,.6);margin-top:2px">47,210 mi · <span style="color:#C4502E;font-weight:600">Vetted ✓</span></span></span>
-          <span style="font-family:Rokkitt,Georgia,serif;font-weight:800;font-size:20px;color:#2A1A12">$14,290</span>
-        </div>
-      </div>
-      <div style="background:#FDF8ED;border:1px solid rgba(42,26,18,.14);border-radius:14px;overflow:hidden">
-        <a href="/inventory" style="display:flex;height:150px;background:repeating-linear-gradient(45deg,#EFE4CE,#EFE4CE 12px,#E7D9BD 12px,#E7D9BD 24px);align-items:center;justify-content:center"><span style="font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#8A7358;letter-spacing:.08em">35 PHOTOS</span></a>
-        <div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center">
-          <span><a href="/inventory" style="display:block;font-family:Rokkitt,Georgia,serif;font-weight:700;font-size:18px;color:#2A1A12" data-hover="color:#C4502E">2021 Hyundai Elantra SEL</a><span style="display:block;font-size:12px;color:rgba(42,26,18,.6);margin-top:2px">38,900 mi · <span style="color:#C4502E;font-weight:600">Vetted ✓</span></span></span>
-          <span style="font-family:Rokkitt,Georgia,serif;font-weight:800;font-size:20px;color:#2A1A12">$16,890</span>
-        </div>
-      </div>
-    </div>
+      </sc-for></div>
   </div>
 
   <!-- footer -->
@@ -267,7 +243,7 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
         <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px">
           <a href="/inventory" style="color:rgba(246,237,220,.75)" data-hover="color:#E9A13B">All inventory</a>
           <a href="/inventory" style="color:rgba(246,237,220,.75)" data-hover="color:#E9A13B">Just Revamped</a>
-          <a href="/vehicle#book" style="color:rgba(246,237,220,.75)" data-hover="color:#E9A13B">Book a test drive</a>
+          <a href="#book" style="color:rgba(246,237,220,.75)" data-hover="color:#E9A13B">Book a test drive</a>
           <a href="/faq" style="color:rgba(246,237,220,.75)" data-hover="color:#E9A13B">Financing FAQ</a>
         </div>
       </div>
@@ -340,7 +316,7 @@ class Component extends DCLogic {
       leadNotSent: !this.state.leadSent,
       modalTitle: kind === 'offer' ? 'Get an offer on your car' : 'Book a test drive',
       modalSub: kind === 'offer' ? 'VIN + phone is all we need to start. A human appraiser texts your written offer within 4 business hours — valid 7 days.' : 'Tell us who and which car. We\u2019ll text to confirm a time — the car will be pulled up and ready.',
-      modalCtx: kind === 'offer' ? 'VIN or plate + mileage' : 'Which car? e.g. 2020 Kia Forte',
+      modalCtx: kind === 'offer' ? 'VIN or plate + mileage' : 'Which car? e.g. 2019 Hyundai Tucson',
       modalBtn: kind === 'offer' ? 'Get my written offer \u2192' : 'Request test drive \u2192',
       modalDone: kind === 'offer' ? 'Your written offer arrives by text within 4 business hours (Mon\u2013Sat 9a\u20136p).' : 'We\u2019ll text to confirm your test drive within business hours (Mon\u2013Sat 9a\u20136p).',
       modalBtnStyle: Object.assign({ textAlign: 'center', fontSize: '12.5px', fontWeight: 700, letterSpacing: '.09em', textTransform: 'uppercase', padding: '14px 0', borderRadius: 8, marginTop: 16, cursor: 'pointer' }, kind === 'offer' ? { background: '#C4502E', color: '#F6EDDC' } : { background: '#E9A13B', color: '#2A1A12', border: '1.5px solid #B87F27' }),
@@ -353,7 +329,53 @@ class Component extends DCLogic {
     };
   }
 
-  state = { modal: null, leadSent: false, sent: false, contact: 'Text' };
+  state = { modal: null, leadSent: false, sent: false, contact: 'Text', car: null, all: [], idx: 0 };
+
+  componentDidMount() {
+    const unit = new URLSearchParams(location.search).get('car');
+    fetch('/inventory.json').then((r) => r.ok ? r.json() : null).then((d) => {
+      if (!Array.isArray(d) || !d.length) return;
+      const car = d.find((x) => x.unit === unit) || d[0];
+      this.setState({ all: d, car: car, idx: 0 });
+    }).catch(() => {});
+  }
+
+  carVals(thumbBase) {
+    const c = this.state.car;
+    const fmt = (n) => '$' + n.toLocaleString('en-US');
+    const fmt2 = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const tax = c ? Math.round(c.price * 0.07 * 100) / 100 : 0;
+    const gal = (c && c.gallery) ? c.gallery : [];
+    const idx = Math.min(this.state.idx || 0, Math.max(gal.length - 1, 0));
+    return {
+      hasCar: !!c,
+      carName: c ? c.name : '',
+      shortName: c ? c.name.replace(/^\d{4} /, '') : 'car',
+      unit: c ? c.unit : '',
+      isNew: !!(c && c.badge === 'new'),
+      metaLine: c ? ((c.miles ? c.miles.toLocaleString('en-US') + ' mi' : 'Mileage on request') + ' · ' + (c.trans || 'Automatic') + ' · ' + (c.body || '').replace(/s$/, '') + ' · Clean title (FL)') : '',
+      bodySpec: c ? (c.body || '').replace(/s$/, '') : '',
+      transSpec: c ? (c.trans || 'Automatic') : '',
+      milesSpec: c ? (c.miles ? c.miles.toLocaleString('en-US') + ' mi' : 'On request') : '',
+      priceTxt: c ? fmt(c.price) : '',
+      otdPrice: c ? fmt2(c.price) : '',
+      otdTax: c ? fmt2(tax) : '',
+      otdTotal: c ? fmt2(c.price + tax + 499 + 225) : '',
+      photoCount: gal.length,
+      heroUrl: gal[idx] || '',
+      waHref: c ? 'https://wa.me/17868812283?text=' + encodeURIComponent('Hi! I\u2019m interested in the ' + c.name + ' (Unit #' + c.unit + ').') : 'https://wa.me/17868812283',
+      thumbs: gal.map((u, i) => ({
+        url: u, alt: (c ? c.name : '') + ' photo ' + (i + 1),
+        style: Object.assign({}, thumbBase, { border: i === idx ? '2px solid #C4502E' : '1px solid rgba(42,26,18,.15)' }),
+        pick: () => this.setState({ idx: i })
+      })),
+      similar: (this.state.all || []).filter((x) => !c || x.unit !== c.unit).slice(0, 3).map((x) => ({
+        name: x.name, href: '/vehicle?car=' + x.unit, photo: x.photo,
+        miles: x.miles ? x.miles.toLocaleString('en-US') + ' mi' : 'Mileage on request',
+        price: fmt(x.price)
+      }))
+    };
+  }
 
   renderVals() {
     const chip = (label) => ({
@@ -368,6 +390,7 @@ class Component extends DCLogic {
     });
     return {
       ...this.modalVals(),
+      ...this.carVals({ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: 8, cursor: 'pointer', display: 'block' }),
       bookSent: this.state.sent,
       bookNotSent: !this.state.sent,
       contactChips: ['Text', 'WhatsApp', 'Call'].map(chip),

@@ -30,3 +30,4 @@ built-in data. Updating inventory = replace this file only. Never edit page file
 - unit: last 3 digits of the carsforsale listing id.
 - photo: absolute URL of the hero image. Currently hotlinked from the carsforsale CDN;
   the DealerCenter feed's photo URLs replace these. photos = real gallery count.
+- gallery: array of ALL photo URLs per car (hero = gallery[0]); the vehicle page is dynamic: /vehicle?car=<unit> renders from this file.
