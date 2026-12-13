@@ -29,7 +29,9 @@
    "https://cdn05.carsforsale.com/00f3b27a81b58475ba7f05366452ce6d44/800x600/2019-hyundai-tucson-se-4dr-suv.jpg",
    "https://cdn05.carsforsale.com/08a5aec2c0404c78ff5761e17c1d6ffd/800x600/2019-hyundai-tucson-se-4dr-suv.jpg",
    "https://cdn05.carsforsale.com/3c99da5cfbcbf8f7c5e853d372e37447/800x600/2019-hyundai-tucson-se-4dr-suv.jpg"
-  ]
+  ],
+  "docFee": 299,
+  "localFee": 499
  },
  {
   "name": "2013 Ford Explorer XLT AWD",
@@ -60,7 +62,8 @@
    "https://cdn05.carsforsale.com/7d1739ce0e3e4a4f728ee10a3aac3e7b/800x600/2013-ford-explorer-xlt-awd-4dr-suv.jpg",
    "https://cdn05.carsforsale.com/624daa220189854af40619323844aa53/800x600/2013-ford-explorer-xlt-awd-4dr-suv.jpg",
    "https://cdn05.carsforsale.com/00d540e4c1d96fabf261a58451c284f949/800x600/2013-ford-explorer-xlt-awd-4dr-suv.jpg"
-  ]
+  ],
+  "docFee": 299
  },
  {
   "name": "2006 Nissan 350Z Grand Touring",
@@ -98,7 +101,8 @@
    "https://cdn05.carsforsale.com/1fe43412bdcd4f708bde3557d9b34990/800x600/2006-nissan-350z-grand-touring-2dr-convertible-3-5l-v6-6m.jpg",
    "https://cdn05.carsforsale.com/6e56d73f3ce8bad6b15f46b1ca806538/800x600/2006-nissan-350z-grand-touring-2dr-convertible-3-5l-v6-6m.jpg",
    "https://cdn05.carsforsale.com/00b772f4b3c23573cb350e49bb008c29a5/800x600/2006-nissan-350z-grand-touring-2dr-convertible-3-5l-v6-6m.jpg"
-  ]
+  ],
+  "docFee": 299
  },
  {
   "name": "2007 Mercedes-Benz CLK 350",
@@ -130,7 +134,8 @@
    "/assets/cars/319/17.jpg",
    "/assets/cars/319/18.jpg",
    "/assets/cars/319/19.jpg"
-  ]
+  ],
+  "docFee": 299
  },
  {
   "name": "2015 Audi A3 2.0T quattro Premium",
@@ -163,7 +168,9 @@
    "/assets/cars/125/18.jpg",
    "/assets/cars/125/19.jpg",
    "/assets/cars/125/20.jpg"
-  ]
+  ],
+  "docFee": 299,
+  "localFee": 499
  },
  {
   "name": "2015 Volkswagen Passat 1.8T SEL Premium",
@@ -201,7 +208,8 @@
    "/assets/cars/198/22.jpg",
    "/assets/cars/198/23.jpg",
    "/assets/cars/198/25.jpg"
-  ]
+  ],
+  "docFee": 299
  },
  {
   "name": "2017 Chevrolet Spark LS CVT",
@@ -235,7 +243,9 @@
    "/assets/cars/541/19.jpg",
    "/assets/cars/541/20.jpg",
    "/assets/cars/541/21.jpg"
-  ]
+  ],
+  "docFee": 299,
+  "localFee": 499
  },
  {
   "name": "2017 Nissan Versa 1.6 S",
@@ -265,7 +275,8 @@
    "https://cdn05.carsforsale.com/6ef1a0d730c741729858a5baa63ee569/800x600/2017-nissan-versa-1-6-s-4dr-sedan-4a.jpg",
    "https://cdn05.carsforsale.com/00f458bb76588ecc581a09ef040bd7eaa9/800x600/2017-nissan-versa-1-6-s-4dr-sedan-4a.jpg",
    "https://cdn05.carsforsale.com/4c6aa32e7db180680f163b622637a3cb/800x600/2017-nissan-versa-1-6-s-4dr-sedan-4a.jpg"
-  ]
+  ],
+  "docFee": 299
  },
  {
   "name": "2012 Ford Focus SEL",
@@ -302,7 +313,8 @@
    "/assets/cars/742/25.jpg",
    "/assets/cars/742/26.jpg",
    "/assets/cars/742/27.jpg"
-  ]
+  ],
+  "docFee": 299
  },
  {
   "name": "2013 FIAT 500 Pop",
@@ -334,6 +346,7 @@
    "/assets/cars/816/17.jpg",
    "/assets/cars/816/18.jpg",
    "/assets/cars/816/19.jpg"
-  ]
+  ],
+  "docFee": 299
  }
 ]
