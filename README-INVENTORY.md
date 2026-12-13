@@ -21,3 +21,10 @@ badge: "new" first 7 days on lot, "pending" from deal status.
 ## Behavior
 Pages fetch /inventory.json on load; if unreachable/invalid they fall back to
 built-in data. Updating inventory = replace this file only. Never edit page files.
+
+## v2 (Dec 2026) — live data notes
+- First real inventory loaded from the carsforsale.com syndication (10 units); owner confirmed all clean title.
+- trans: 'Automatic' | 'Manual' (optional; template defaults Automatic).
+- miles: null allowed -> card shows 'Mileage on request'.
+- photos: null allowed -> photo count omitted from label.
+- unit: last 3 digits of the carsforsale listing id.

@@ -1,182 +1,102 @@
 [
  {
-  "name": "2021 Kia Soul LX",
-  "miles": 33410,
-  "price": 16980,
-  "mo": 305,
-  "body": "Hatchbacks",
-  "badge": "new",
-  "photos": 33,
-  "unit": "A-129"
- },
- {
-  "name": "2021 Hyundai Elantra SEL",
-  "miles": 38900,
-  "price": 16890,
-  "mo": 305,
-  "body": "Sedans",
-  "badge": "new",
-  "photos": 35,
-  "unit": "A-127"
- },
- {
-  "name": "2020 Kia Forte LXS",
-  "miles": 41880,
-  "price": 14750,
-  "mo": 265,
-  "body": "Sedans",
-  "badge": "new",
-  "photos": 36,
-  "unit": "A-121"
- },
- {
-  "name": "2019 Toyota Corolla SE",
-  "miles": 62410,
-  "price": 15990,
-  "mo": 289,
-  "body": "Sedans",
-  "badge": "new",
-  "photos": 34,
-  "unit": "A-112"
- },
- {
-  "name": "2018 Mazda CX-5 Touring",
-  "miles": 68540,
-  "price": 17290,
-  "mo": 309,
-  "body": "SUVs",
-  "badge": null,
-  "photos": 32,
-  "unit": "A-125"
- },
- {
   "name": "2019 Hyundai Tucson SE",
-  "miles": 59830,
-  "price": 16450,
-  "mo": 297,
+  "miles": 41197,
+  "price": 14296,
   "body": "SUVs",
+  "trans": "Automatic",
+  "badge": "new",
+  "photos": null,
+  "unit": "068"
+ },
+ {
+  "name": "2013 Ford Explorer XLT AWD",
+  "miles": 85449,
+  "price": 11297,
+  "body": "SUVs",
+  "trans": "Automatic",
   "badge": null,
-  "photos": 30,
-  "unit": "A-123"
+  "photos": null,
+  "unit": "493"
  },
  {
-  "name": "2018 Honda CR-V EX AWD",
-  "miles": 78230,
-  "price": 19480,
-  "mo": 349,
-  "body": "SUVs",
-  "badge": "pending",
-  "photos": 31,
-  "unit": "A-108"
- },
- {
-  "name": "2019 Kia Sportage LX",
-  "miles": 64720,
-  "price": 15480,
-  "mo": 279,
-  "body": "SUVs",
+  "name": "2006 Nissan 350Z Grand Touring",
+  "miles": 99924,
+  "price": 9797,
+  "body": "Convertibles",
+  "trans": "Manual",
   "badge": null,
-  "photos": 29,
-  "unit": "A-118"
+  "photos": null,
+  "unit": "852"
  },
  {
-  "name": "2019 Honda Civic LX",
-  "miles": 55300,
-  "price": 16240,
-  "mo": 295,
+  "name": "2007 Mercedes-Benz CLK 350",
+  "miles": null,
+  "price": 9797,
+  "body": "Convertibles",
+  "trans": "Automatic",
+  "badge": null,
+  "photos": null,
+  "unit": "319"
+ },
+ {
+  "name": "2015 Audi A3 2.0T quattro Premium",
+  "miles": 91212,
+  "price": 9296,
   "body": "Sedans",
+  "trans": "Automatic",
   "badge": null,
-  "photos": 33,
-  "unit": "A-116"
+  "photos": null,
+  "unit": "125"
  },
  {
-  "name": "2020 Nissan Sentra SV",
-  "miles": 47210,
-  "price": 14290,
-  "mo": 259,
+  "name": "2015 Volkswagen Passat 1.8T SEL Premium",
+  "miles": 94603,
+  "price": 8297,
   "body": "Sedans",
+  "trans": "Automatic",
   "badge": null,
-  "photos": 28,
-  "unit": "A-120"
+  "photos": null,
+  "unit": "198"
  },
  {
-  "name": "2018 Toyota Highlander LE",
-  "miles": 89660,
-  "price": 22990,
-  "mo": 409,
-  "body": "SUVs",
-  "badge": null,
-  "photos": 38,
-  "unit": "A-114"
- },
- {
-  "name": "2017 Honda Accord Sport",
-  "miles": 82350,
-  "price": 15790,
-  "mo": 285,
-  "body": "Sedans",
-  "badge": null,
-  "photos": 31,
-  "unit": "A-109"
- },
- {
-  "name": "2017 Toyota Camry SE",
-  "miles": 88140,
-  "price": 13990,
-  "mo": 255,
-  "body": "Sedans",
-  "badge": null,
-  "photos": 30,
-  "unit": "A-105"
- },
- {
-  "name": "2018 Nissan Rogue SV",
-  "miles": 71650,
-  "price": 14990,
-  "mo": 269,
-  "body": "SUVs",
-  "badge": null,
-  "photos": 29,
-  "unit": "A-111"
- },
- {
-  "name": "2016 Toyota RAV4 XLE",
-  "miles": 96480,
-  "price": 13450,
-  "mo": 245,
-  "body": "SUVs",
-  "badge": null,
-  "photos": 32,
-  "unit": "A-103"
- },
- {
-  "name": "2017 Ford Escape SE",
-  "miles": 77890,
-  "price": 11990,
-  "mo": 219,
-  "body": "SUVs",
-  "badge": null,
-  "photos": 27,
-  "unit": "A-107"
- },
- {
-  "name": "2016 Honda Fit LX",
-  "miles": 91200,
-  "price": 10490,
-  "mo": 195,
+  "name": "2017 Chevrolet Spark LS CVT",
+  "miles": 69620,
+  "price": 6296,
   "body": "Hatchbacks",
+  "trans": "Automatic",
   "badge": null,
-  "photos": 28,
-  "unit": "A-102"
+  "photos": null,
+  "unit": "541"
  },
  {
-  "name": "2015 Toyota Corolla LE",
-  "miles": 104300,
-  "price": 9990,
-  "mo": 189,
+  "name": "2017 Nissan Versa 1.6 S",
+  "miles": 99783,
+  "price": 5797,
   "body": "Sedans",
+  "trans": "Automatic",
   "badge": null,
-  "photos": 26,
-  "unit": "A-101"
+  "photos": null,
+  "unit": "622"
+ },
+ {
+  "name": "2012 Ford Focus SEL",
+  "miles": 94790,
+  "price": 5797,
+  "body": "Hatchbacks",
+  "trans": "Automatic",
+  "badge": null,
+  "photos": null,
+  "unit": "742"
+ },
+ {
+  "name": "2013 FIAT 500 Pop",
+  "miles": 86964,
+  "price": 4797,
+  "body": "Hatchbacks",
+  "trans": "Automatic",
+  "badge": null,
+  "photos": null,
+  "unit": "816"
  }
 ]

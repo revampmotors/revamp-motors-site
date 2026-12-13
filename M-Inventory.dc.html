@@ -196,8 +196,8 @@ class Component extends DCLogic {
       isPending: c.badge === 'pending',
       priceTxt: fmt(c.price),
       moTxt: '',
-      meta: c.miles.toLocaleString('en-US') + ' mi · Automatic · Clean title',
-      photoLabel: c.photos + ' PHOTOS · UNIT #' + c.unit
+      meta: (c.miles ? c.miles.toLocaleString('en-US') + ' mi · ' : 'Mileage on request · ') + (c.trans || 'Automatic') + ' · Clean title',
+      photoLabel: (c.photos ? c.photos + ' PHOTOS · ' : '') + 'UNIT #' + c.unit
     }));
     const activeCount = (this.state.price !== 'Any price' ? 1 : 0) + (this.state.sort !== 'Newest' ? 1 : 0);
     return {
@@ -205,7 +205,7 @@ class Component extends DCLogic {
       cars,
       count: cars.length,
       empty: cars.length === 0,
-      bodyChips: this.chips(['All', 'Sedans', 'SUVs', 'Hatchbacks'], 'body'),
+      bodyChips: this.chips(['All', 'Sedans', 'SUVs', 'Hatchbacks', 'Convertibles'], 'body'),
       priceChips: this.chips(['Any price', 'Under $12k', 'Under $15k', 'Under $18k'], 'price'),
       sortChips: this.chips(['Newest', 'Price ↑', 'Price ↓', 'Lowest miles'], 'sort'),
       filterLabel: activeCount ? 'Filters · ' + activeCount : 'Filter & sort',
