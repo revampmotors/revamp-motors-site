@@ -54,6 +54,7 @@ a{color:#C4502E;text-decoration:none}a:hover{color:#9E3D20}
       <sc-for list="{{ cars }}" as="car" hint-placeholder-count="4">
         <div style="background:#FDF8ED;border:1px solid rgba(42,26,18,.14);border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(42,26,18,.06)">
           <a href="/vehicle" style="position:relative;display:flex;height:186px;background:repeating-linear-gradient(45deg,#EFE4CE,#EFE4CE 12px,#E7D9BD 12px,#E7D9BD 24px);align-items:center;justify-content:center">
+            <sc-if value="{{ car.hasPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ car.photo }}" alt="{{ car.name }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
             <span style="font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#8A7358;letter-spacing:.08em">{{ car.photoLabel }}</span>
             <sc-if value="{{ car.isNew }}" hint-placeholder-val="{{ false }}">
               <span style="position:absolute;top:12px;left:12px;background:#E9A13B;border:1.5px solid #B87F27;box-shadow:inset 0 0 0 2px rgba(246,237,220,.5);color:#2A1A12;font-size:10px;font-weight:700;letter-spacing:.12em;padding:5px 10px;border-radius:5px;white-space:nowrap">JUST REVAMPED</span>
@@ -197,7 +198,9 @@ class Component extends DCLogic {
       priceTxt: fmt(c.price),
       moTxt: '',
       meta: (c.miles ? c.miles.toLocaleString('en-US') + ' mi · ' : 'Mileage on request · ') + (c.trans || 'Automatic') + ' · Clean title',
-      photoLabel: (c.photos ? c.photos + ' PHOTOS · ' : '') + 'UNIT #' + c.unit
+      photoLabel: (c.photos ? c.photos + ' PHOTOS · ' : '') + 'UNIT #' + c.unit,
+      photo: c.photo || '',
+      hasPhoto: !!c.photo
     }));
     const activeCount = (this.state.price !== 'Any price' ? 1 : 0) + (this.state.sort !== 'Newest' ? 1 : 0);
     return {

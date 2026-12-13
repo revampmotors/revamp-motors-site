@@ -28,3 +28,5 @@ built-in data. Updating inventory = replace this file only. Never edit page file
 - miles: null allowed -> card shows 'Mileage on request'.
 - photos: null allowed -> photo count omitted from label.
 - unit: last 3 digits of the carsforsale listing id.
+- photo: absolute URL of the hero image. Currently hotlinked from the carsforsale CDN;
+  the DealerCenter feed's photo URLs replace these. photos = real gallery count.

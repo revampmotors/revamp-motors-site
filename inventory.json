@@ -6,8 +6,9 @@
   "body": "SUVs",
   "trans": "Automatic",
   "badge": "new",
-  "photos": null,
-  "unit": "068"
+  "photos": 19,
+  "unit": "068",
+  "photo": "https://cdn05.carsforsale.com/00ca803dfe95ec719df79e8cae94cac3eb/800x600/2019-hyundai-tucson-se-4dr-suv.jpg"
  },
  {
   "name": "2013 Ford Explorer XLT AWD",
@@ -16,8 +17,9 @@
   "body": "SUVs",
   "trans": "Automatic",
   "badge": null,
-  "photos": null,
-  "unit": "493"
+  "photos": 18,
+  "unit": "493",
+  "photo": "https://cdn05.carsforsale.com/00f3ad046732f64dfd44c262311db68fc3/800x600/2013-ford-explorer-xlt-awd-4dr-suv.jpg"
  },
  {
   "name": "2006 Nissan 350Z Grand Touring",
@@ -26,8 +28,9 @@
   "body": "Convertibles",
   "trans": "Manual",
   "badge": null,
-  "photos": null,
-  "unit": "852"
+  "photos": 25,
+  "unit": "852",
+  "photo": "https://cdn05.carsforsale.com/00c8ae65f94f6ac20d15f2c91e5d6b811c/800x600/2006-nissan-350z-grand-touring-2dr-convertible-3-5l-v6-6m.jpg"
  },
  {
   "name": "2007 Mercedes-Benz CLK 350",
@@ -36,8 +39,9 @@
   "body": "Convertibles",
   "trans": "Automatic",
   "badge": null,
-  "photos": null,
-  "unit": "319"
+  "photos": 20,
+  "unit": "319",
+  "photo": "https://cdn05.carsforsale.com/58631b30f789546eeb0deb907d7061a7/800x600/2007-mercedes-benz-clk-clk-350-2dr-convertible.jpg"
  },
  {
   "name": "2015 Audi A3 2.0T quattro Premium",
@@ -46,8 +50,9 @@
   "body": "Sedans",
   "trans": "Automatic",
   "badge": null,
-  "photos": null,
-  "unit": "125"
+  "photos": 20,
+  "unit": "125",
+  "photo": "https://cdn05.carsforsale.com/7d9e7e602c509b91c37e171b05eb74db/800x600/2015-audi-a3-2-0t-quattro-premium-awd-4dr-sedan.jpg"
  },
  {
   "name": "2015 Volkswagen Passat 1.8T SEL Premium",
@@ -56,8 +61,9 @@
   "body": "Sedans",
   "trans": "Automatic",
   "badge": null,
-  "photos": null,
-  "unit": "198"
+  "photos": 27,
+  "unit": "198",
+  "photo": "https://cdn05.carsforsale.com/309bf22339c26503d149351d56d9e714/800x600/2015-volkswagen-passat-1-8t-sel-premium-4dr-sedan.jpg"
  },
  {
   "name": "2017 Chevrolet Spark LS CVT",
@@ -66,8 +72,9 @@
   "body": "Hatchbacks",
   "trans": "Automatic",
   "badge": null,
-  "photos": null,
-  "unit": "541"
+  "photos": 20,
+  "unit": "541",
+  "photo": "https://cdn05.carsforsale.com/00d4f1f4122e96021e80af5ab753f1f845/800x600/2017-chevrolet-spark-ls-cvt-4dr-hatchback.jpg"
  },
  {
   "name": "2017 Nissan Versa 1.6 S",
@@ -76,8 +83,9 @@
   "body": "Sedans",
   "trans": "Automatic",
   "badge": null,
-  "photos": null,
-  "unit": "622"
+  "photos": 17,
+  "unit": "622",
+  "photo": "https://cdn05.carsforsale.com/00e1ff25b7020c4e95a6cc1d8e013bcbf5/800x600/2017-nissan-versa-1-6-s-4dr-sedan-4a.jpg"
  },
  {
   "name": "2012 Ford Focus SEL",
@@ -86,8 +94,9 @@
   "body": "Hatchbacks",
   "trans": "Automatic",
   "badge": null,
-  "photos": null,
-  "unit": "742"
+  "photos": 21,
+  "unit": "742",
+  "photo": "https://cdn05.carsforsale.com/6b67edc7e8dcf3e4e7c17000ab9e0633/800x600/2012-ford-focus-sel-4dr-hatchback.jpg"
  },
  {
   "name": "2013 FIAT 500 Pop",
@@ -96,7 +105,8 @@
   "body": "Hatchbacks",
   "trans": "Automatic",
   "badge": null,
-  "photos": null,
-  "unit": "816"
+  "photos": 19,
+  "unit": "816",
+  "photo": "https://cdn05.carsforsale.com/00fca35de24434f1a10f0f929edc7a27bf/800x600/2013-fiat-500-pop-2dr-hatchback.jpg"
  }
 ]
