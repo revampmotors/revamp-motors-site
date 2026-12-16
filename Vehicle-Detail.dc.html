@@ -151,8 +151,7 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
           <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted rgba(42,26,18,.25);font-size:13px;color:#2A1A12"><span>Vehicle price</span><span style="font-family:ui-monospace,Menlo,monospace">{{ otdPrice }}</span></div>
           <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted rgba(42,26,18,.25);font-size:13px;color:#2A1A12"><span>Dealer fee</span><span style="font-family:ui-monospace,Menlo,monospace">$499.00</span></div>
           <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted rgba(42,26,18,.25);font-size:13px;color:#2A1A12"><span>Doc fee</span><span style="font-family:ui-monospace,Menlo,monospace">{{ otdDoc }}</span></div>
-          <sc-if value="{{ hasLocal }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted rgba(42,26,18,.25);font-size:13px;color:#2A1A12"><span>Local fee</span><span style="font-family:ui-monospace,Menlo,monospace">{{ otdLocal }}</span></div></sc-if>
-          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted rgba(42,26,18,.25);font-size:13px;color:#2A1A12"><span>FL tax + surtax (est. 7%)</span><span style="font-family:ui-monospace,Menlo,monospace">{{ otdTax }}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted rgba(42,26,18,.25);font-size:13px;color:#2A1A12"><span>FL tax + surtax (est. 7%)</span><span style="font-family:ui-monospace,Menlo,monospace">{{ otdTax }}</span></div>
           <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px;color:#2A1A12"><span>Tag, title &amp; reg (est.)</span><span style="font-family:ui-monospace,Menlo,monospace">$225.00</span></div>
           <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:3px double #2A1A12;padding-top:10px">
             <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#2A1A12">YOU PAY</span>
@@ -362,10 +361,8 @@ class Component extends DCLogic {
       priceTxt: c ? fmt(c.price) : '',
       otdPrice: c ? fmt2(c.price) : '',
       otdTax: c ? fmt2(tax) : '',
-      otdTotal: c ? fmt2(c.price + tax + 499 + (c.docFee || 0) + (c.localFee || 0) + 225) : '',
+      otdTotal: c ? fmt2(c.price + tax + 499 + (c.docFee || 0) + 225) : '',
       otdDoc: c ? fmt2(c.docFee || 0) : '',
-      otdLocal: c ? fmt2(c.localFee || 0) : '',
-      hasLocal: !!(c && c.localFee),
       photoCount: gal.length,
       heroUrl: gal[idx] || '',
       waHref: c ? 'https://wa.me/17868812283?text=' + encodeURIComponent('Hi! I\u2019m interested in the ' + c.name + ' (Unit #' + c.unit + ').') : 'https://wa.me/17868812283',
