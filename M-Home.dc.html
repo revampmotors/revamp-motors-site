@@ -237,11 +237,11 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
       <div style="font-family:Rokkitt,Georgia,serif;font-weight:900;font-size:30px;line-height:1.08;color:#2A1A12">Selling? Get a real, written offer in 4 business hours.</div>
       <div style="font-size:15px;line-height:1.6;color:rgba(42,26,18,.78);margin-top:12px">Valid 7 days. We explain the number — and we routinely beat the algorithm quotes. No appointment needed to get it.</div>
       <div style="background:#FDF8ED;border:1px solid rgba(42,26,18,.2);border-radius:12px;padding:14px;box-shadow:0 10px 26px rgba(42,26,18,.18);margin-top:20px">
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <div style="border:1px solid rgba(42,26,18,.22);border-radius:8px;padding:14px;font-size:15px;color:rgba(42,26,18,.55);background:#F6EDDC">VIN or plate #</div>
-          <div style="border:1px solid rgba(42,26,18,.22);border-radius:8px;padding:14px;font-size:15px;color:rgba(42,26,18,.55);background:#F6EDDC">Mileage</div>
-        </div>
-        <a href="/sell-or-trade#offer" style="display:flex;align-items:center;justify-content:center;height:52px;background:#C4502E;color:#F6EDDC;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border-radius:8px;white-space:nowrap;margin-top:10px">Get my offer →</a>
+        <form action="/sell-or-trade" method="get" style="margin:0;display:flex;flex-direction:column;gap:8px">
+          <input name="vin" placeholder="VIN or plate #" style="border:1px solid rgba(42,26,18,.22);border-radius:8px;padding:14px;font-size:16px;color:#2A1A12;background:#F6EDDC;outline:none;width:100%;box-sizing:border-box;font-family:inherit" data-focus="border-color:#C4502E">
+          <input name="mi" placeholder="Mileage" inputmode="numeric" style="border:1px solid rgba(42,26,18,.22);border-radius:8px;padding:14px;font-size:16px;color:#2A1A12;background:#F6EDDC;outline:none;width:100%;box-sizing:border-box;font-family:inherit" data-focus="border-color:#C4502E">
+        </form>
+        <button type="submit" form="" onclick="var f=this.parentElement.querySelector('form'); if(f) f.submit();" style="display:flex;width:100%;border:none;cursor:pointer;font-family:inherit;align-items:center;justify-content:center;height:52px;background:#C4502E;color:#F6EDDC;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border-radius:8px;white-space:nowrap;margin-top:10px">Get my offer →</button>
         <div style="font-size:12px;color:rgba(42,26,18,.6);text-align:center;margin-top:10px;line-height:1.5">2-minute form · no login · offer by text or WhatsApp</div>
       </div>
     </div>
@@ -278,7 +278,7 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
     <div style="font-family:Rokkitt,Georgia,serif;font-weight:900;font-size:38px;line-height:1;color:#2A1A12">Come kick the tires</div>
     <div style="width:64px;height:3px;background:#E9A13B;margin:16px 0 20px"></div>
     <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(42,26,18,.15);font-size:15px;color:#2A1A12"><span style="color:rgba(42,26,18,.7)">Monday – Saturday</span><span style="font-weight:700">9:00a – 6:00p</span></div>
-    <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(42,26,18,.15);font-size:15px;color:#2A1A12"><span style="color:rgba(42,26,18,.7)">Sunday</span><span style="font-weight:700">Closed</span></div>
+    <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(42,26,18,.15);font-size:15px;color:#2A1A12"><span style="color:rgba(42,26,18,.7)">Sunday</span><span style="font-weight:700">By appointment</span></div>
     <div style="font-size:14.5px;color:#2A1A12;margin-top:14px"><strong>Address:</strong> <span style="color:rgba(42,26,18,.65)">20320 NE 16th Pl, Miami, FL 33179</span></div>
     <div style="border:1px dashed rgba(42,26,18,.3);border-radius:14px;height:190px;background:#FDF8ED;display:flex;align-items:center;justify-content:center;margin-top:20px">
       <iframe src="https://www.google.com/maps?q=20320+NE+16th+Pl,+Miami,+FL+33179&amp;output=embed" style="width:100%;height:100%;min-height:280px;border:0;display:block" loading="lazy" title="Revamp Motors — 20320 NE 16th Pl, Miami, FL 33179" allowfullscreen></iframe>

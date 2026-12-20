@@ -276,11 +276,13 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
         <div style="font-size:15px;line-height:1.6;color:rgba(42,26,18,.78);margin-top:12px">Valid 7 days. We explain the number — and we routinely beat the algorithm quotes. No appointment needed to get it.</div>
       </div>
       <div style="background:#FDF8ED;border:1px solid rgba(42,26,18,.2);border-radius:12px;padding:18px;box-shadow:0 10px 26px rgba(42,26,18,.18)">
-        <div style="display:flex;gap:10px">
-          <div style="flex:1.3;border:1px solid rgba(42,26,18,.22);border-radius:8px;padding:12px 14px;font-size:13.5px;color:rgba(42,26,18,.55);background:#F6EDDC">VIN or plate #</div>
-          <div style="flex:.7;border:1px solid rgba(42,26,18,.22);border-radius:8px;padding:12px 14px;font-size:13.5px;color:rgba(42,26,18,.55);background:#F6EDDC">Mileage</div>
-        </div>
-        <a href="/sell-or-trade" style="display:block;background:#C4502E;color:#F6EDDC;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:14px 0;border-radius:8px;margin-top:10px" data-hover="background:#9E3D20;color:#F6EDDC">Get my offer →</a>
+        <form action="/sell-or-trade" method="get" style="margin:0">
+          <div style="display:flex;gap:10px">
+            <input name="vin" placeholder="VIN or plate #" style="flex:1.3;min-width:0;border:1px solid rgba(42,26,18,.22);border-radius:8px;padding:12px 14px;font-size:13.5px;color:#2A1A12;background:#F6EDDC;outline:none;font-family:inherit" data-focus="border-color:#C4502E">
+            <input name="mi" placeholder="Mileage" inputmode="numeric" style="flex:.7;min-width:0;border:1px solid rgba(42,26,18,.22);border-radius:8px;padding:12px 14px;font-size:13.5px;color:#2A1A12;background:#F6EDDC;outline:none;font-family:inherit" data-focus="border-color:#C4502E">
+          </div>
+          <button type="submit" style="display:block;width:100%;border:none;cursor:pointer;background:#C4502E;color:#F6EDDC;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:14px 0;border-radius:8px;margin-top:10px;font-family:inherit" data-hover="background:#9E3D20;color:#F6EDDC">Get my offer →</button>
+        </form>
         <div style="font-size:11.5px;color:rgba(42,26,18,.6);text-align:center;margin-top:10px">2-minute form · no login · offer by text or WhatsApp</div>
       </div>
     </div>
@@ -319,7 +321,7 @@ input::placeholder,textarea::placeholder{color:rgba(42,26,18,.45)}
       <div style="width:64px;height:3px;background:#E9A13B;margin:16px 0 24px"></div>
       <div style="font-family:Rokkitt,Georgia,serif;font-weight:700;font-size:19px;color:#2A1A12;margin-bottom:4px">Hours</div>
       <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(42,26,18,.15);font-size:14.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.7)">Monday – Saturday</span><span style="font-weight:700">9:00a – 6:00p</span></div>
-      <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(42,26,18,.15);font-size:14.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.7)">Sunday</span><span style="font-weight:700">Closed</span></div>
+      <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(42,26,18,.15);font-size:14.5px;color:#2A1A12"><span style="color:rgba(42,26,18,.7)">Sunday</span><span style="font-weight:700">By appointment</span></div>
       <div style="font-size:14px;color:#2A1A12;margin-top:16px"><strong>Address:</strong> <span style="color:rgba(42,26,18,.65)">20320 NE 16th Pl, Miami, FL 33179</span></div>
       <div style="display:flex;gap:12px;align-items:center;margin-top:24px">
         <a href="tel:+17868812283" style="background:#E9A13B;border:1.5px solid #B87F27;color:#2A1A12;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:14px 24px;border-radius:8px" data-hover="background:#D9A44A;color:#2A1A12">Call (786) 881-2283</a>
@@ -428,7 +430,7 @@ class Component extends DCLogic {
       openDrive: () => this.setState({ modal: 'drive', leadSent: false }),
       closeModal: () => this.setState({ modal: null }),
       swallow: (e) => e.stopPropagation(),
-      sendLead: () => this.setState({ leadSent: true })
+      sendLead: () => { try { var d = { '_subject': 'Revamp Motors lead \u2014 ' + document.title, 'Page': location.href }; var els = document.querySelectorAll('input,textarea,select'); for (var i = 0; i < els.length; i++) { var el = els[i]; if (el.value && (el.placeholder || el.name)) d[el.placeholder || el.name] = el.value; } fetch('https://formsubmit.co/ajax/shlomo@revampmotorsfl.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) }); } catch (e) {} this.setState({ leadSent: true }); }
     };
   }
 
