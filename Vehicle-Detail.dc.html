@@ -325,7 +325,7 @@ class Component extends DCLogic {
       openDrive: () => this.setState({ modal: 'drive', leadSent: false }),
       closeModal: () => this.setState({ modal: null }),
       swallow: (e) => e.stopPropagation(),
-      sendLead: () => { try { var d = { '_subject': 'Revamp Motors lead \u2014 ' + document.title, 'Page': location.href }; var els = document.querySelectorAll('input,textarea,select'); for (var i = 0; i < els.length; i++) { var el = els[i]; if (el.value && (el.placeholder || el.name)) d[el.placeholder || el.name] = el.value; } fetch('https://formsubmit.co/ajax/shlomo@revampmotorsfl.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) }); } catch (e) {} this.setState({ leadSent: true }); }
+      sendLead: () => { try { var d = { 'access_key': '27f427d6-64b4-46b6-89b2-92781b947e08', 'from_name': 'Revamp Motors Website', 'subject': 'Revamp Motors lead \u2014 ' + document.title, 'Page': location.href }; var els = document.querySelectorAll('input,textarea,select'); for (var i = 0; i < els.length; i++) { var el = els[i]; if (el.value && (el.placeholder || el.name)) d[el.placeholder || el.name] = el.value; } fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) }); } catch (e) {} this.setState({ leadSent: true }); }
     };
   }
 
@@ -395,7 +395,7 @@ class Component extends DCLogic {
       bookSent: this.state.sent,
       bookNotSent: !this.state.sent,
       contactChips: ['Text', 'WhatsApp', 'Call'].map(chip),
-      sendBooking: () => { try { var d = { '_subject': 'Revamp Motors lead \u2014 ' + document.title, 'Page': location.href }; var els = document.querySelectorAll('input,textarea,select'); for (var i = 0; i < els.length; i++) { var el = els[i]; if (el.value && (el.placeholder || el.name)) d[el.placeholder || el.name] = el.value; } fetch('https://formsubmit.co/ajax/shlomo@revampmotorsfl.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) }); } catch (e) {} this.setState({ sent: true }); }
+      sendBooking: () => { try { var d = { 'access_key': '27f427d6-64b4-46b6-89b2-92781b947e08', 'from_name': 'Revamp Motors Website', 'subject': 'Revamp Motors lead \u2014 ' + document.title, 'Page': location.href }; var els = document.querySelectorAll('input,textarea,select'); for (var i = 0; i < els.length; i++) { var el = els[i]; if (el.value && (el.placeholder || el.name)) d[el.placeholder || el.name] = el.value; } fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) }); } catch (e) {} this.setState({ sent: true }); }
     };
   }
 }
